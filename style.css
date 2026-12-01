@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+
+:root {
+  color: #171717;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; min-width: 320px; background: #fff; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+[hidden] { display: none !important; }
+
+.page { width: min(83%, 1150px); margin: 46px auto 80px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+h1 { margin: 0 0 18px; font-size: 28px; font-weight: 400; line-height: 1.25; }
+.account-controls { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+.account-controls span { max-width: 180px; overflow: hidden; color: #555; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.plain-button { padding: 3px 0; border: 0; color: #3d3d3d; background: transparent; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.plain-button:hover { color: #000; }
+.add-button { min-width: 87px; height: 33px; padding: 0 14px; border: 1px solid #d5d5d5; border-radius: 0; color: #333; background: #fff; font-size: 13px; }
+.add-button:hover:not(:disabled) { background: #f7f7f7; border-color: #aaa; }
+hr { height: 1px; margin: 23px 0 24px; border: 0; background: #ececec; }
+.message { min-height: 0; margin: 0; color: #777; font-size: 13px; }
+.message:not(:empty) { margin: -5px 0 17px; }
+.task-list { overflow: hidden; border: 1px solid #d5d5d5; border-radius: 2px; }
+.task-row { display: flex; min-height: 49px; align-items: center; gap: 9px; padding: 7px 16px; border-bottom: 1px solid #e8e8e8; }
+.task-row:last-child { border-bottom: 0; }
+.task-check { width: 16px; height: 16px; flex: 0 0 auto; margin: 0 0 0 0; accent-color: #555; cursor: pointer; }
+.task-title { width: 183px; height: 32px; padding: 0 11px; border: 1px solid #d5d5d5; border-radius: 1px; outline: 0; color: #222; background: #fff; font-size: 13px; }
+.task-title:focus { border-color: #999; box-shadow: 0 0 0 1px #999; }
+.task-row.is-done .task-title { color: #888; text-decoration: line-through; }
+.delete-button { display: grid; width: 30px; height: 29px; flex: 0 0 auto; place-items: center; margin-left: auto; padding: 0; border: 1px solid #bdbdbd; border-radius: 2px; color: #333; background: #f8f8f8; }
+.delete-button:hover { background: #ededed; border-color: #888; }
+.delete-button svg { width: 15px; height: 15px; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 28%); }
+.auth-dialog { position: relative; width: min(100%, 380px); padding: 28px; border: 1px solid #ddd; background: #fff; box-shadow: 0 10px 40px rgb(0 0 0 / 14%); }
+.auth-dialog h2 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+.auth-dialog > p { margin: 0 0 20px; color: #666; font-size: 13px; line-height: 1.5; }
+.close-button { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; border: 0; color: #555; background: transparent; font-size: 24px; }
+.auth-dialog label { display: block; margin: 13px 0 6px; font-size: 13px; }
+.auth-dialog label span { color: #888; font-size: 12px; }
+.auth-dialog input { width: 100%; height: 36px; padding: 0 9px; border: 1px solid #ccc; border-radius: 1px; outline: none; font-size: 13px; }
+.auth-dialog input:focus { border-color: #777; }
+.submit-button { width: 100%; height: 37px; margin-top: 20px; border: 1px solid #bdbdbd; border-radius: 1px; color: #222; background: #f6f6f6; font-size: 13px; }
+.submit-button:hover { background: #ececec; }
+.auth-dialog .auth-error { margin: 12px 0 0; padding: 9px; border: 1px solid #e5c7c7; color: #8d2929; background: #fff6f6; font-size: 12px; }
+.auth-dialog .switch-mode { margin: 16px 0 0; text-align: center; font-size: 12px; }
+.switch-mode button { padding: 0; border: 0; color: #222; background: transparent; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .page { width: calc(100% - 32px); margin-top: 30px; }
+  h1 { font-size: 25px; }
+  .page-header { gap: 10px; }
+  .account-controls { gap: 9px; }
+  .account-controls span { max-width: 90px; font-size: 11px; }
+  .plain-button { font-size: 11px; }
+  .task-row { padding-inline: 10px; }
+  .task-title { width: min(183px, 55vw); }
+}
